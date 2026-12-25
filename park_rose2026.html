@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парк Роз — Цветочный бутик</title>
+    
+    <!-- Шрифты Google Fonts: Cormorant Garamond (заголовки) и Inter (основной текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Палитра «Нежная розовая классика» -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#FFF8F9',
+                        bgSecondary: '#F7E3E8',
+                        accent: '#C96A85',
+                        accentHover: '#B35671',
+                        eucalyptus: '#4A6B5D',
+                        ink: '#2B2124',
+                        inkMuted: '#6E5A60',
+                        borderLine: '#E8D5DA'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #FFF8F9;
+            color: #2B2124;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .editorial-border {
+            border-color: #E8D5DA;
+        }
+
+        .card-image-wrap img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bouquet-card:hover .card-image-wrap img {
+            transform: scale(1.04);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DFC5CC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C96A85;
+        }
+    </style>
+</head>
+<body class="bg-bgMain text-ink min-h-screen flex flex-col">
+
+    <!-- ==================== ШАПКА (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 bg-bgMain/95 backdrop-blur-sm border-b editorial-border">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-20 flex items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent group-hover:scale-125 transition-transform"></span>
+                <span class="font-editorial text-2xl sm:text-3xl tracking-wide font-medium text-ink">Парк Роз</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+        <section class="border-b editorial-border">
+            <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 md:py-24 lg:py-28">
+                <div class="max-w-3xl space-y-8">
+                    <div class="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-eucalyptus font-medium">
+                        <span class="w-6 h-px bg-eucalyptus"></span>
+                        Цветочный бутик
+                    </div>
+
+                    <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[1.06] font-normal text-ink">
+                        Живые эмоции <br class="hidden sm:block" />
+                        в <em class="italic font-normal text-accent">каждом</em> лепестке
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-inkMuted leading-relaxed max-w-xl font-light">
+                        Собираем камерные авторские букеты, сезонные композиции и нестареющую классику из свежих цветов. Без суеты, лишнего декора и шаблонных форм.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#catalog"
+                           class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-accent hover:bg-accentHover text-white text-sm tracking-wide transition-colors">
+                            Смотреть каталог
+                        </a>
+                        <a href="https://vk.ru/park_of_roses" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center px-7 py-4 rounded-full border border-borderLine hover:border-ink/40 text-ink text-sm tracking-wide transition-colors">
+                            Написать в ВК
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== КАТАЛОГ ==================== -->
+        <section id="catalog" class="py-16 md:py-24">
+            <div class="max-w-[1280px] mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-eucalyptus font-medium">Коллекция</span>
+                        <h2 class="font-editorial text-4xl sm:text-5xl text-ink mt-2">Наши букеты</h2>
+                    </div>
+                    <!-- Фильтры категорий -->
+                    <div id="category-filters" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Индикатор загрузки -->
+                <div id="loading-state" class="py-16 text-center text-inkMuted text-sm">
+                    Загружаем свежий каталог...
+                </div>
+
+                <!-- Сетка букетов -->
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10"></div>
+
+                <!-- Пустое состояние -->
+                <div id="empty-state" class="hidden py-20 px-6 text-center rounded-2xl border border-dashed editorial-border bg-white/60">
+                    <p class="font-editorial text-3xl text-ink mb-2">В этой категории пока нет букетов</p>
+                    <p class="text-sm text-inkMuted">Попробуйте выбрать другую категорию выше.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-bgMain border-t editorial-border">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div class="space-y-1.5">
+                <span class="font-editorial text-3xl text-ink block">Парк Роз</span>
+                <p class="text-sm text-inkMuted">Москва, ул. Горчакова, 11</p>
+                <p class="text-sm text-inkMuted">Ежедневно с 09:00 до 21:00</p>
+            </div>
+            <div class="footer-links flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 text-sm">
+                <a href="tel:+79264172746"
+                   class="text-ink hover:text-accent transition-colors whitespace-nowrap font-medium">
+                    +7 (926) 417-27-46
+                </a>
+                <span class="hidden sm:inline-block w-px h-3.5 bg-borderLine shrink-0" aria-hidden="true"></span>
+                <a href="https://vk.ru/park_of_roses" target="_blank" rel="noopener noreferrer"
+                   class="text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-borderLine whitespace-nowrap">
+                    vk.ru/park_of_roses
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: БЫСТРЫЙ ПРОСМОТР БУКЕТА ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-sm">
+        <div class="modal-animate bg-bgMain border editorial-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-xl relative grid grid-cols-1 md:grid-cols-2 max-h-[90vh]">
+            <button type="button" id="close-product-modal-btn" aria-label="Закрыть"
+                    class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-ink flex items-center justify-center border editorial-border transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="bg-bgSecondary aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-4">
+                    <span id="modal-category" class="inline-block text-xs uppercase tracking-[0.15em] text-eucalyptus font-medium"></span>
+                    <h3 id="modal-title" class="font-editorial text-3xl sm:text-4xl text-ink leading-tight"></h3>
+                    <p id="modal-price" class="text-2xl font-medium text-accent"></p>
+                    <div class="w-10 h-px bg-borderLine"></div>
+                    <p id="modal-desc" class="text-sm sm:text-base text-inkMuted leading-relaxed"></p>
+                </div>
+
+                <div class="pt-8 space-y-3">
+                    <a href="https://vk.ru/park_of_roses" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-accent hover:bg-accentHover text-white text-sm font-medium transition-colors">
+                        Написать ВКонтакте
+                    </a>
+                    <button type="button" id="copy-order-btn"
+                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-borderLine hover:border-ink/40 text-ink text-sm transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 text-inkMuted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span>Скопировать текст заказа</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden px-5 py-3 rounded-full bg-ink text-white text-sm shadow-lg whitespace-nowrap"></div>
+
+    <!-- ==================== СКРИПТ ==================== -->
+    <script>
+        // ============================================================
+        // ВСТАВЬ СЮДА ССЫЛКУ НА ОПУБЛИКОВАННЫЙ CSV ИЗ GOOGLE ТАБЛИЦ
+        // (Файл -> Поделиться -> Опубликовать в интернете -> CSV)
+        // ============================================================
+        const GOOGLE_SHEET_CSV_URL = 'ВСТАВЬ_ССЫЛКУ_СЮДА';
+
+        const PLACEHOLDER_IMG = 'https://placehold.co/600x750/F7E3E8/2B2124?text=%D0%9F%D0%B0%D1%80%D0%BA+%D0%A0%D0%BE%D0%B7';
+
+        // Запасные данные (покажутся, если ссылка ещё не вставлена или пропал интернет)
+        const FALLBACK_CATEGORIES = [
+            { id: 'author', name: 'Авторские' },
+            { id: 'roses', name: 'Розы' },
+            { id: 'seasonal', name: 'Сезонные' }
+        ];
+
+        const FALLBACK_BOUQUETS = [
+            {
+                id: 1,
+                title: 'Пример: Нежный букет',
+                category_id: 'author',
+                price: 4500,
+                desc: 'Замените GOOGLE_SHEET_CSV_URL на ссылку из Google Таблиц, чтобы загружать свои букеты.',
+                img: ''
+            },
+            {
+                id: 2,
+                title: 'Пример: Классические розы',
+                category_id: 'roses',
+                price: 3900,
+                desc: 'После подключения таблицы цены, описания и фото будут обновляться автоматически.',
+                img: ''
+            }
+        ];
+
+        // ==================== СОСТОЯНИЕ ====================
+        let categories = [];
+        let bouquets = [];
+        let activeCategoryId = 'all';
+        let currentModalBouquet = null;
+
+        // ==================== ПАРСЕР CSV (поддерживает кавычки, запятые и переносы строк) ====================
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentCell = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentCell += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentCell += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        currentRow.push(currentCell.trim());
+                        currentCell = '';
+                    } else if (char === '\r' && nextChar === '\n') {
+                        currentRow.push(currentCell.trim());
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentCell = '';
+                        i++;
+                    } else if (char === '\n' || char === '\r') {
+                        currentRow.push(currentCell.trim());
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentCell = '';
+                    } else {
+                        currentCell += char;
+                    }
+                }
+            }
+
+            if (currentCell.length > 0 || currentRow.length > 0) {
+                currentRow.push(currentCell.trim());
+                rows.push(currentRow);
+            }
+
+            return rows;
+        }
+
+        function isRowActive(val) {
+            if (val === undefined || val === null || val === '') return true; // если колонки active нет — показываем
+            const normalized = String(val).trim().toLowerCase();
+            return ['true', 'да', 'yes', '1', 'в наличии'].includes(normalized);
+        }
+
+        async function loadCatalogFromSheet() {
+            const loadingEl = document.getElementById('loading-state');
+
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRDPK8GL0YXzH0_x4xZyfQBhaSfhBY1bDitIhMb3185B6gRBnzXaRuabkc0c7lIzVKcr1htmdDh-GnG/pub?output=csv';
+
+                categories = FALLBACK_CATEGORIES;
+                bouquets = FALLBACK_BOUQUETS;
+                if (loadingEl) loadingEl.classList.add('hidden');
+                renderFilters();
+                renderCatalog();
+                return;
+            }
+
+            try {
+                // Добавляем timestamp, чтобы браузер не кэшировал старые цены
+                const separator = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
+                const response = await fetch(GOOGLE_SHEET_CSV_URL + separator + 't=' + Date.now());
+                if (!response.ok) throw new Error('Ошибка сети: ' + response.status);
+
+                const csvText = await response.text();
+                const rows = parseCSV(csvText);
+                if (rows.length < 2) throw new Error('Таблица пуста');
+
+                // Сопоставляем названия колонок из первой строки
+                const headers = rows[0].map(h => h.toLowerCase().trim());
+                const getCol = (row, name) => {
+                    const idx = headers.indexOf(name);
+                    return idx !== -1 ? (row[idx] || '').trim() : '';
+                };
+
+                const parsedBouquets = [];
+                const categoryMap = new Map();
+
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row.every(cell => !cell.trim())) continue; // пропускаем пустые строки
+
+                    const activeVal = headers.includes('active') ? getCol(row, 'active') : 'TRUE';
+                    if (!isRowActive(activeVal)) continue;
+
+                    const title = getCol(row, 'title');
+                    if (!title) continue;
+
+                    const catId = getCol(row, 'category_id') || 'other';
+                    const catName = getCol(row, 'category_name') || catId;
+
+                    if (!categoryMap.has(catId)) {
+                        categoryMap.set(catId, { id: catId, name: catName });
+                    }
+
+                    // Убираем пробелы и символ ₽ из цены, если владелица их случайно впишет
+                    const rawPrice = getCol(row, 'price').replace(/[^\d.,]/g, '').replace(',', '.');
+
+                    parsedBouquets.push({
+                        id: getCol(row, 'id') || i,
+                        title: title,
+                        category_id: catId,
+                        price: Number(rawPrice) || 0,
+                        desc: getCol(row, 'desc'),
+                        img: getCol(row, 'img')
+                    });
+                }
+
+                if (parsedBouquets.length === 0) {
+                    throw new Error('Нет активных букетов в таблице');
+                }
+
+                categories = Array.from(categoryMap.values());
+                bouquets = parsedBouquets;
+            } catch (err) {
+                console.warn('Не удалось загрузить Google Таблицу, используем резервный каталог:', err);
+                categories = FALLBACK_CATEGORIES;
+                bouquets = FALLBACK_BOUQUETS;
+            } finally {
+                if (loadingEl) loadingEl.classList.add('hidden');
+                renderFilters();
+                renderCatalog();
+            }
+        }
+
+        // ==================== БЕЗОПАСНЫЕ УТИЛИТЫ (XSS-ЗАЩИТА) ====================
+        function sanitizeImageUrl(url) {
+            if (!url || typeof url !== 'string') return PLACEHOLDER_IMG;
+            const trimmed = url.trim();
+            if (!trimmed) return PLACEHOLDER_IMG;
+
+            // Разрешаем локальные относительные пути (например, images/rose.jpg)
+            if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) {
+                return trimmed;
+            }
+
+            try {
+                const parsed = new URL(trimmed);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {
+                return PLACEHOLDER_IMG;
+            }
+            return PLACEHOLDER_IMG;
+        }
+
+        function formatPrice(num) {
+            const val = Number(num) || 0;
+            return new Intl.NumberFormat('ru-RU').format(val) + ' ₽';
+        }
+
+        function getCategoryNameById(categoryId) {
+            const found = categories.find(c => String(c.id) === String(categoryId));
+            return found ? found.name : 'Без категории';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        // ==================== ВИТРИНА: ФИЛЬТРЫ И КАТАЛОГ ====================
+        function renderFilters() {
+            const container = document.getElementById('category-filters');
+            if (!container) return;
+            container.textContent = '';
+
+            if (activeCategoryId !== 'all' && !categories.some(c => String(c.id) === String(activeCategoryId))) {
+                activeCategoryId = 'all';
+            }
+
+            const makeBtn = (label, id) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = String(activeCategoryId) === String(id);
+                btn.className = 'px-5 py-2 rounded-full text-sm transition-colors border cursor-pointer ' + (
+                    isActive
+                        ? 'bg-ink text-white border-ink'
+                        : 'bg-transparent text-inkMuted border-borderLine hover:border-ink/40 hover:text-ink'
+                );
+                btn.textContent = label;
+                btn.addEventListener('click', () => {
+                    activeCategoryId = id;
+                    renderFilters();
+                    renderCatalog();
+                });
+                return btn;
+            };
+
+            container.appendChild(makeBtn('Все', 'all'));
+            categories.forEach(cat => {
+                container.appendChild(makeBtn(cat.name, cat.id));
+            });
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const emptyState = document.getElementById('empty-state');
+            if (!grid || !emptyState) return;
+            grid.textContent = '';
+
+            const filtered = activeCategoryId === 'all'
+                ? bouquets
+                : bouquets.filter(b => String(b.category_id) === String(activeCategoryId));
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(b => {
+                const article = document.createElement('article');
+                article.className = 'bouquet-card flex flex-col cursor-pointer group';
+                article.addEventListener('click', () => openProductModal(b));
+
+                const imgWrap = document.createElement('div');
+                imgWrap.className = 'card-image-wrap aspect-[4/5] rounded-2xl overflow-hidden bg-bgSecondary mb-4 border editorial-border';
+                const img = document.createElement('img');
+                img.src = sanitizeImageUrl(b.img);
+                img.alt = b.title || 'Букет';
+                img.loading = 'lazy';
+                img.className = 'w-full h-full object-cover';
+                img.onerror = () => { img.src = PLACEHOLDER_IMG; };
+                imgWrap.appendChild(img);
+
+                const headRow = document.createElement('div');
+                headRow.className = 'flex items-start justify-between gap-2 mb-1';
+                const title = document.createElement('h3');
+                title.className = 'font-editorial text-2xl text-ink group-hover:text-accent transition-colors leading-snug';
+                title.textContent = b.title || '';
+                const price = document.createElement('span');
+                price.className = 'text-base font-medium text-ink whitespace-nowrap pt-1';
+                price.textContent = formatPrice(b.price);
+                headRow.appendChild(title);
+                headRow.appendChild(price);
+
+                const catEl = document.createElement('p');
+                catEl.className = 'text-xs uppercase tracking-widest text-eucalyptus mb-2';
+                catEl.textContent = getCategoryNameById(b.category_id);
+
+                const desc = document.createElement('p');
+                desc.className = 'text-sm text-inkMuted line-clamp-2 mb-4 flex-grow leading-relaxed';
+                desc.textContent = b.desc || '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full py-2.5 rounded-full border border-borderLine text-sm text-ink hover:bg-accent hover:border-accent hover:text-white transition-colors cursor-pointer';
+                btn.textContent = 'Подробнее и заказать';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openProductModal(b);
+                });
+
+                article.appendChild(imgWrap);
+                article.appendChild(headRow);
+                article.appendChild(catEl);
+                article.appendChild(desc);
+                article.appendChild(btn);
+
+                grid.appendChild(article);
+            });
+        }
+
+        // ==================== МОДАЛЬНОЕ ОКНО ТОВАРА ====================
+        function openProductModal(bouquet) {
+            if (!bouquet) return;
+            currentModalBouquet = bouquet;
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = sanitizeImageUrl(bouquet.img);
+            modalImg.alt = bouquet.title || 'Букет';
+            modalImg.onerror = () => { modalImg.src = PLACEHOLDER_IMG; };
+
+            document.getElementById('modal-category').textContent = getCategoryNameById(bouquet.category_id);
+            document.getElementById('modal-title').textContent = bouquet.title || '';
+            document.getElementById('modal-price').textContent = formatPrice(bouquet.price);
+            document.getElementById('modal-desc').textContent = bouquet.desc || '';
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function copyBouquetOrderText() {
+            if (!currentModalBouquet) return;
+            const catName = getCategoryNameById(currentModalBouquet.category_id);
+            const text = `Здравствуйте! Хочу заказать букет «${currentModalBouquet.title}» (${formatPrice(currentModalBouquet.price)}) из категории «${catName}».`;
+
+            const fallbackCopy = () => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Текст заказа скопирован!');
+                } catch (err) {
+                    showToast('Не удалось скопировать текст');
+                }
+                document.body.removeChild(textarea);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Текст заказа скопирован!'))
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('close-product-modal-btn').addEventListener('click', closeProductModal);
+            document.getElementById('copy-order-btn').addEventListener('click', copyBouquetOrderText);
+            document.getElementById('product-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'product-modal') closeProductModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProductModal();
+            });
+
+            loadCatalogFromSheet();
+        });
+    </script>
+</body>
+</html>
