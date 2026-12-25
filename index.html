@@ -342,7 +342,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://github.com/frooost20/Park-Rose/raw/main/%D
                 return;
             
 
-            try {
+            try conocle.log('Запуск)
                 // Добавляем timestamp, чтобы браузер не кэшировал старые цены
                 const separator = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
                 const response = await fetch(GOOGLE_SHEET_CSV_URL + separator + 't=' + Date.now());
