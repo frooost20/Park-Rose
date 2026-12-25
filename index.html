@@ -342,7 +342,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR
                 return;
             
 
-            try }
+            try {
                 // Добавляем timestamp, чтобы браузер не кэшировал старые цены
                 const separator = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
                 const response = await fetch(GOOGLE_SHEET_CSV_URL + separator + 't=' + Date.now());
