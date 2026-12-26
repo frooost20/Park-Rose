@@ -398,7 +398,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://raw.githubusercontent.com/frooost20/Park-R
 
                 categories = Array.from(categoryMap.values());
                 bouquets = parsedBouquets;
-            } catch (err) {
+            } catch (err) {console.error(err);
                 console.warn('Не удалось загрузить Google Таблицу, используем резервный каталог:', err);
                 categories = FALLBACK_CATEGORIES;
                 bouquets = FALLBACK_BOUQUETS;
